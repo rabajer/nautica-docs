@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tienda y alquiler de material náutico en Puerto de Mazarrón.">
+  <title>Náutica Bahía | Puerto de Mazarrón</title>
+  <style>
+    :root { color-scheme: light; --navy: #10334a; --blue: #167c91; --sand: #f4efe4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--navy); font: 17px/1.6 system-ui, sans-serif; background: #fff; }
+    header { padding: 1rem max(1.25rem, calc((100vw - 1080px) / 2)); display: flex; justify-content: space-between; align-items: center; background: var(--navy); color: white; }
+    header a { color: white; text-decoration: none; font-weight: 700; }
+    nav { display: flex; gap: 1.25rem; }
+    main { max-width: 1080px; margin: auto; padding: 3rem 1.25rem; }
+    .hero { min-height: 360px; padding: clamp(2rem, 7vw, 5rem); border-radius: 1.25rem; background: linear-gradient(120deg, #d8f0ed, #f4efe4); display: grid; align-content: center; }
+    .hero h1 { max-width: 700px; margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.05; }
+    .hero p { max-width: 620px; font-size: 1.2rem; }
+    .button { display: inline-block; padding: .75rem 1.1rem; border-radius: .5rem; background: var(--blue); color: white; text-decoration: none; font-weight: 700; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 2rem 0; }
+    article { padding: 1.25rem; border: 1px solid #d8e2e5; border-radius: .75rem; }
+    footer { padding: 1.5rem; text-align: center; background: var(--sand); }
+    @media (max-width: 520px) { header { align-items: flex-start; gap: 1rem; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">Náutica Bahía</a>
+    <nav aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="titulo">
+      <h1 id="titulo">El mar, más cerca.</h1>
+      <p>Equipamiento, asesoramiento y alquiler para disfrutar del Mediterráneo desde Puerto de Mazarrón.</p>
+      <p><a class="button" href="contacto.html">Hablemos de tu próxima salida</a></p>
+    </section>
+    <section id="servicios">
+      <h2>Todo listo para navegar</h2>
+      <div class="cards">
+        <article><h3>Tienda náutica</h3><p>Encuentra accesorios y material para tus días en el agua.</p></article>
+        <article><h3>Alquiler</h3><p>Elige el equipo que necesitas y disfruta de la costa a tu ritmo.</p></article>
+        <article><h3>Asesoramiento</h3><p>Te ayudamos a preparar cada salida con atención cercana.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><small>Náutica Bahía · Puerto de Mazarrón</small></footer>
+</body>
+</html>
