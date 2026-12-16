@@ -1,0 +1,51 @@
+# Práctica UT4 + UT5 - Náutica Bahía
+
+Proyecto preparado para `ALUMNO=llamas`. Contiene configuración de Nginx, Compose, cambios identificables en ambos sitios, documentación y respuestas de comprensión. Los secretos y artefactos generados localmente permanecen fuera del repositorio.
+
+## Requisitos
+
+Docker Desktop arrancado, Git Bash, OpenSSL, OpenSSH y (para el informe) GoAccess. Abre Git Bash en esta carpeta y ejecuta:
+
+```bash
+bash preparar.sh
+```
+
+El script genera de forma interactiva la contraseña `admin`, el certificado autofirmado y un par SSH. La clave privada queda en `ssh-keys/deploy_key`, excluida por `.gitignore`; no la compartas. La misma clave pública autoriza a los dos usuarios de despliegue. Los puertos predeterminados son HTTP 8090, HTTPS 8453 y SFTP 2222. Si cambias HTTPS_PORT, actualiza también `:8453` en la redirección de `nginx/conf.d/sitios.conf`.
+
+Para acceder con nombres locales, añade como administrador a `C:\Windows\System32\drivers\etc\hosts`:
+
+```text
+127.0.0.1 nautica.local tienda.local
+```
+
+Arranque y comprobaciones:
+
+```bash
+docker compose ps
+docker exec web-llamas nginx -t
+curl -sS -H 'Host: nautica.local' http://localhost:${HTTP_PORT}/
+curl -sS -H 'Host: tienda.local' http://localhost:${HTTP_PORT}/
+curl -sS -o /dev/null -w '%{http_code}\n' --resolve nautica.local:${HTTPS_PORT}:127.0.0.1 https://nautica.local:${HTTPS_PORT}/admin/
+curl -sk -o /dev/null -w '%{http_code}\n' --resolve nautica.local:${HTTPS_PORT}:127.0.0.1 https://nautica.local:${HTTPS_PORT}/
+```
+
+El primer HTTPS a `/admin/` sin credenciales debe devolver 401. Para el segundo curl HTTP requiere credenciales en el navegador; `-k` solo acepta el certificado autofirmado.
+
+## Despliegue SFTP
+
+Conserva una copia local de la clave privada. Desde Git Bash (con las variables del script activas; si has abierto otra terminal vuelve a exportarlas):
+
+```bash
+sftp -i ssh-keys/deploy_key -P "$SFTP_PORT" webnautica@localhost
+```
+
+Dentro de SFTP, usa `pwd`, `ls`, `cd /`, `cd /etc` y `exit` para comprobar el aislamiento. Para subir cambios, desde una carpeta externa a `sites/` usa `put index.html web/index.html` conectándote sucesivamente con cada usuario. `webtienda` debe quedarse en su propio directorio enjaulado.
+
+## Entrega/evidencias
+
+El despliegue fue ejecutado y verificado en Docker Desktop. Las pruebas, el certificado y los recuentos se resumen en docs/resultados_pruebas.md. No se fabrican capturas; las sesiones SFTP se omitieron según tu indicación. El informe GoAccess no se generó porque el auto-review bloqueó montar logs en la imagen externa; se entrega un resumen agregado local. La carpeta evidencias/ explica qué archivos se incluyen.
+
+En la carpeta local ya preparada, las credenciales de laboratorio están en `.local-lab-secrets.txt`, excluido del ZIP y de Git. No lo compartas. El ZIP de entrega no contiene ese fichero; al ejecutar `preparar.sh` en una copia limpia, el script te pedirá crear tus propias credenciales.
+
+
+
